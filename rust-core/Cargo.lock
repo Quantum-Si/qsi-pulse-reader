@@ -88,7 +88,7 @@ dependencies = [
 
 [[package]]
 name = "qsi_pulse_reader"
-version = "1.2.0"
+version = "1.2.1"
 dependencies = [
  "anyhow",
  "serde",

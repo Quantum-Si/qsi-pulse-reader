@@ -5,7 +5,7 @@ build-backend = "build_backend"
 
 [project]
 name = "qsi-pulse-reader"
-version = "1.2.0"
+version = "1.2.1"
 description = "Library for reading pulses.bin files"
 readme = "README.md"
 authors = [
