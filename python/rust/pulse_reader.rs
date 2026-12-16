@@ -24,7 +24,7 @@ impl PulseReader {
         py: Python,
         header: &ApertureHeader,
         pydict: &Py<PyDict>,
-    ) -> PyResult<PyObject> {
+    ) -> PyResult<Py<PyAny>> {
         let pandas = self.pandas.bind(py);
         let df = pandas.call_method1("DataFrame", (pydict,))?;
         let attrs = PyDict::new(py);
@@ -120,7 +120,7 @@ impl PulseReader {
         // Load metadata
         let json = PyModule::import(py, "json")?;
         let metadata = json.call_method1("loads", (pulse_reader.raw_metadata.clone(),))?;
-        let metadata = metadata.downcast::<PyDict>().unwrap().clone().into();
+        let metadata = metadata.cast::<PyDict>().unwrap().clone().into();
 
         Ok(PulseReader {
             pulse_reader: Some(pulse_reader),
@@ -145,9 +145,9 @@ impl PulseReader {
     /// pulse_reader = PulseReader("path/to/pulses.bin")
     /// formatted_pulses = pulse_reader.get_records(0)
     /// ```
-    fn get_all_records(&mut self, py: Python, aperture_index: usize) -> PyResult<PyObject> {
+    fn get_all_records(&mut self, py: Python, aperture_index: usize) -> PyResult<Py<PyAny>> {
         self.validate()?;
-        let (records, header) = py.allow_threads(|| {
+        let (records, header) = py.detach(|| {
             self.pulse_reader
                 .as_mut()
                 .ok_or_else(|| PyRuntimeError::new_err("PulseReader is not initialized"))?
@@ -192,7 +192,7 @@ impl PulseReader {
         include_aperture_index: bool,
         pulse_filter: Option<&PulseFilter>,
         pulse_filter_kwargs: Option<&Bound<'_, PyDict>>,
-    ) -> PyResult<PyObject> {
+    ) -> PyResult<Py<PyAny>> {
         self.validate()?;
         if pulse_filter.is_some() && pulse_filter_kwargs.is_some() {
             return Err(PyRuntimeError::new_err(
@@ -210,7 +210,7 @@ impl PulseReader {
             .map(|pf| &pf.pulse_filter)
             .or(pulse_filter.as_ref().map(|pf| &pf.pulse_filter))
             .or(self.pulse_filter.as_ref().map(|pf| &pf.pulse_filter));
-        let (pulses, header) = py.allow_threads(|| {
+        let (pulses, header) = py.detach(|| {
             self.pulse_reader
                 .as_mut()
                 .ok_or_else(|| PyRuntimeError::new_err("PulseReader is not initialized"))?
@@ -311,9 +311,9 @@ impl PulseReader {
 
     fn __exit__(
         &mut self,
-        _exc_type: PyObject,
-        _exc_value: PyObject,
-        _traceback: PyObject,
+        _exc_type: Py<PyAny>,
+        _exc_value: Py<PyAny>,
+        _traceback: Py<PyAny>,
     ) -> PyResult<()> {
         self.close()?;
         Ok(())

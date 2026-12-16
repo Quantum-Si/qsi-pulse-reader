@@ -27,7 +27,7 @@ qsi_pulse_reader = { git = "ssh://github.com/Quantum-Si/qsi-pulse-reader", tag =
 ### Python
 
 The Python bindings make it simple to integrate QSI Pulse Reader into your Python projects.
-Currently, Python versions 3.10 through 3.14 are supported.
+Currently, Python versions 3.10 through 3.15 are supported.
 
 The Python bindings can be installed using a Python package manager, such as pip:
 
@@ -57,7 +57,7 @@ For developers who want to build the Python and R extensions from source, follow
 
 - **Rust & Cargo:** Install from [rustup.rs](https://rustup.rs).
 - **Python Extension:**
-  - Python 3.10 through 3.14 with development headers.
+  - Python 3.10 through 3.15 with development headers.
   - [PyO3](https://github.com/PyO3/pyo3) is used for the Python bindings.
 - **R Extension:**
   - R and the R development headers.
@@ -84,7 +84,7 @@ _For other Linux distributions, install the equivalent packages (e.g., GCC, Pyth
 - Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) (make sure to include C++ build components).
 - Install Rust & Cargo from [rustup.rs](https://rustup.rs).
 - For the Python frontend, install Python from [python.org](https://www.python.org) (ensure you select the option to add Python to your PATH, and include development headers).
-  - Currently supports Python versions 3.10 through 3.14.
+  - Currently supports Python versions 3.10 through 3.15.
 - For the R frontend, install R from [CRAN](https://cran.r-project.org).
 
 ### Python
