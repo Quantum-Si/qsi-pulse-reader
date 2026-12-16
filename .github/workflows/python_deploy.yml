@@ -21,7 +21,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@v5
       with:
-        version: "0.6.17"
+        version: "0.13.4"
 
     - name: Set up Python
       uses: actions/setup-python@v5
@@ -34,7 +34,7 @@ jobs:
         toolchain: "stable"
 
     - name: Install cibuildwheel
-      run: uv pip install --system cibuildwheel[uv]==3.0.0
+      run: uv pip install --system cibuildwheel[uv]==4.4.0
 
     # To ensure rust-core and the test file are copied over correctly, we need to run a build
     # on the host system first. This probably only matters for Linux hosts, but it costs almost
@@ -62,7 +62,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@v5
       with:
-        version: "0.6.17"
+        version: "0.13.4"
 
     - name: Set up Python
       uses: actions/setup-python@v5
@@ -111,7 +111,7 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@v5
       with:
-        version: "0.6.17"
+        version: "0.13.4"
 
     - name: Set up Python
       uses: actions/setup-python@v5
